@@ -490,6 +490,7 @@ def message_parser(msg_obj, msg_no: int = 0):
     force_vals = msg_obj.get("calibrated", [])
     for i in range(0, len(force_vals), 3):
         forces.append(Forces())
+        # Ensure that all forces are floats, even if 0
         forces[-1].x = float(force_vals[i])
         forces[-1].y = float(force_vals[i + 1])
         forces[-1].z = float(force_vals[i + 2])
